@@ -204,6 +204,8 @@
             border-radius: 20px;
             border: 1px solid rgba(56, 242, 210, 0.14);
             display: inline-block;
+            transition: all 0.25s ease;
+            cursor: default;
         }
 
         .reg-date span {
@@ -328,6 +330,35 @@
             text-shadow: 0 0 12px rgba(56, 242, 210, 0.35);
         }
 
+        /* Отдельные окна фракций */
+        .faction-window {
+            background: rgba(10, 17, 28, 0.72);
+            border: 1px solid rgba(56, 242, 210, 0.18);
+            border-radius: 16px;
+            padding: 8px 16px 14px;
+            margin-top: 18px;
+            box-shadow:
+             0 12px 28px rgba(0, 0, 0, 0.38),
+            inset 0 1px 1px rgba(255, 255, 255, 0.04);
+        }
+
+        .faction-window.private-window {
+            border-color: rgba(0, 239, 255, 0.25);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38),
+                0 0 18px rgba(0, 239, 255, 0.045);
+        }
+
+        .faction-window.state-window {
+            border-color: rgba(112, 161, 255, 0.25);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38),
+                0 0 18px rgba(112, 161, 255, 0.045);
+        }
+
+        .faction-window .section-title {
+            margin-top: 8px;
+            padding-top: 8px;
+        }
+
         /* Базовые карточки-окна организаций + прежние индивидуальные цвета */
         .history-item {
             --accent: #00f2fe;
@@ -445,6 +476,7 @@
 
         /* :hover работает только на устройствах с полноценным курсором (ПК) */
         @media (hover: hover) and (pointer: fine) {
+            .reg-date:hover
             .sidebar-window:hover {
                 transform: translateX(4px) translateY(-1px);
                 background: linear-gradient(145deg, #1b2f44 0%, #142334 100%);
@@ -664,7 +696,9 @@
                 <span>MTA PROVINCE INFO</span>
             </div>
         </div>
-
+        
+    <section class="faction-window private-window">
+        
         <div class="content">
             <div class="top-row">
                 <div class="info-header">
@@ -744,7 +778,11 @@
                     <span>📌 <span class="current-badge">Ген. директор</span></span>
                 </div>
             </div>
-
+            
+        </section>
+        
+        <section class="faction-window state-window">
+            
             <div id="state-orgs" class="section-title">🏛️ ИСТОРИЯ ГОС. СТРУКТУР</div>
 
             <div class="history-item cgb">
@@ -775,7 +813,9 @@
             </div>
         </div>
     </div>
-
+    
+    </section>
+    
     <script>
         (function () {
             const glowCards = document.querySelectorAll('.history-item, .sidebar-window');
