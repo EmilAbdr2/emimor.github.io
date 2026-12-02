@@ -17,6 +17,77 @@
             --bg-surface: linear-gradient(145deg, #162030 0%, #101722 100%);
             --text-main: #e6edf5;
             --text-muted: #98a8bc;
+            --violet-flow: linear-gradient(120deg, #3b2bb8 0%, #6a4cff 22%, #4f8cff 45%, #8a5cff 68%, #3f7fff 85%, #3b2bb8 100%);
+        }
+
+        @keyframes violetShimmer {
+            0%   { background-position: 0% 50%, 0 0; }
+            50%  { background-position: 100% 50%, 0 0; }
+            100% { background-position: 0% 50%, 0 0; }
+        }
+
+        /* Иконки-«плитки» с тем же переливающимся фоном */
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            font-size: 15px;
+            line-height: 1;
+            text-shadow: none;
+            background: var(--violet-flow);
+            background-size: 300% 300%;
+            animation: violetShimmer 8s ease infinite;
+            border: 1px solid rgba(160, 170, 255, 0.45);
+            box-shadow:
+                0 0 12px rgba(106, 76, 255, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35);
+        }
+
+        .sidebar-window .icon {
+            width: auto;
+            height: auto;
+            font-size: 16px;
+            background: none;
+            border: none;
+            box-shadow: none;
+            border-radius: 0;
+            animation: none;
+        }
+
+        .reg-date .icon {
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+            border-radius: 7px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .server-badge .icon {
+            width: 22px;
+            height: 22px;
+            font-size: 11px;
+            border-radius: 6px;
+        }
+
+        /* В заголовках «История…» — просто иконка без плитки */
+        .section-title .icon {
+            width: auto;
+            height: auto;
+            font-size: 20px;
+            background: none;
+            border: none;
+            box-shadow: none;
+            border-radius: 0;
+            animation: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .icon, .banner { animation: none; }
         }
 
         * {
@@ -155,14 +226,21 @@
         .banner {
             position: relative;
             height: 190px;
-            background: 
-                linear-gradient(135deg, rgba(11, 20, 34, 0.94) 0%, rgba(11, 56, 61, 0.92) 55%, rgba(17, 36, 56, 0.95) 100%), 
-                radial-gradient(circle at 78% 22%, rgba(56, 242, 210, 0.24), transparent 45%);
+            background:
+                var(--violet-flow),
+                radial-gradient(circle at 78% 22%, rgba(140, 200, 255, 0.28), transparent 45%);
+            background-size: 300% 300%, 100% 100%;
+            animation: violetShimmer 10s ease infinite;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             padding: 20px;
+            border-color: rgba(140, 150, 255, 0.5);
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.75),
+                0 0 30px rgba(106, 76, 255, 0.3),
+                inset 0 -10px 22px rgba(0, 0, 0, 0.35);
         }
 
         .banner h1 {
@@ -172,19 +250,19 @@
             color: #ffffff;
             text-transform: uppercase;
             text-shadow: 
-                0 0 12px rgba(56, 242, 210, 0.55),
-                0 0 26px rgba(14, 165, 142, 0.45),
-                2px 4px 10px rgba(0, 0, 0, 0.85);
+                0 0 12px rgba(150, 170, 255, 0.7),
+                0 0 26px rgba(106, 76, 255, 0.55),
+                2px 4px 10px rgba(0, 0, 0, 0.6);
         }
 
         .banner span {
             display: block;
             font-size: 14px;
-            color: var(--theme-accent);
+            color: #d6e2ff;
             margin-top: 5px;
             letter-spacing: 3px;
             font-weight: 700;
-            text-shadow: 0 0 10px rgba(56, 242, 210, 0.45);
+            text-shadow: 0 0 10px rgba(150, 170, 255, 0.6);
         }
 
         .info-window {
@@ -213,9 +291,14 @@
             cursor: default;
         }
 
-        .reg-date span {
+        .reg-date .date-label {
+            transition: color 0.25s ease, text-shadow 0.25s ease;
+        }
+
+        .reg-date .date-value {
             color: var(--theme-accent);
             font-weight: 700;
+            transition: color 0.25s ease, text-shadow 0.25s ease;
         }
 
         .servers-row {
@@ -483,11 +566,6 @@
 
         /* :hover работает только на устройствах с полноценным курсором (ПК) */
         @media (hover: hover) and (pointer: fine) {
-            .reg-date:hover {
-                border-color: rgba(56, 242, 210, 0.45);
-                background: rgba(56, 242, 210, 0.09);
-            }
-
             .sidebar-window:hover {
                 transform: translateX(4px) translateY(-1px);
                 background: linear-gradient(145deg, #1b2f44 0%, #142334 100%);
@@ -695,6 +773,124 @@
                 gap: 6px;
             }
         }
+
+        /* =========================================
+           ПЕРЕЛИВАЮЩИЕСЯ ФИОЛЕТОВО-ГОЛУБЫЕ ФОНЫ
+           ========================================= */
+        :root {
+            --flow-window: linear-gradient(135deg, #14122e 0%, #1c1a4d 25%, #16294f 50%, #23185a 75%, #14122e 100%);
+            --flow-card: linear-gradient(135deg, #1a1845 0%, #223272 30%, #231f60 60%, #1a2a5c 100%);
+            --flow-card-bright: linear-gradient(135deg, #2a2670 0%, #3550b0 30%, #3a2f93 60%, #2b4590 100%);
+            --violet-line: rgba(150, 160, 255, 0.35);
+        }
+
+        @keyframes flowShimmer {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .window,
+        .factions-sidebar {
+            background-image: var(--flow-window);
+            background-size: 300% 300%;
+            animation: flowShimmer 18s ease infinite;
+        }
+
+        .banner {
+            background-image: var(--violet-flow), radial-gradient(circle at 78% 22%, rgba(140, 200, 255, 0.28), transparent 45%);
+            background-size: 300% 300%, 100% 100%;
+            animation: violetShimmer 10s ease infinite;
+        }
+
+        .history-item,
+        .sidebar-window,
+        .reg-date,
+        .server-badge,
+        .btn.secondary {
+            background-image: var(--flow-card);
+            background-size: 300% 300%;
+            animation: flowShimmer 12s ease infinite;
+        }
+
+        .reg-date,
+        .server-badge {
+            border-color: var(--violet-line);
+        }
+
+        .btn {
+            background-image: var(--violet-flow);
+            background-size: 300% 300%;
+            animation: flowShimmer 8s ease infinite;
+            color: #ffffff;
+            border-color: rgba(170, 180, 255, 0.5);
+            box-shadow:
+                0 6px 16px rgba(80, 70, 220, 0.4),
+                inset 0 2px 3px rgba(255, 255, 255, 0.35),
+                inset 0 -3px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn.secondary {
+            color: #d6e2ff;
+            border-color: var(--violet-line);
+        }
+
+        .history-item.mobile-glow,
+        .sidebar-window.mobile-glow,
+        .server-badge.mobile-link-glow,
+        .btn.secondary.mobile-link-glow {
+            background-image: var(--flow-card-bright);
+            background-size: 300% 300%;
+        }
+
+        .btn:active,
+        .btn.mobile-link-glow {
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(130, 120, 255, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Подсветка текста даты регистрации */
+        .reg-date:active .date-label,
+        .reg-date.mobile-link-glow .date-label {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(150, 170, 255, 0.9), 0 0 16px rgba(106, 76, 255, 0.7);
+        }
+
+        .reg-date:active .date-value,
+        .reg-date.mobile-link-glow .date-value {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(133, 255, 234, 0.9), 0 0 18px rgba(106, 76, 255, 0.8);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .history-item:hover,
+            .sidebar-window:hover,
+            .server-badge:hover,
+            .btn.secondary:hover {
+                background-image: var(--flow-card-bright);
+                background-size: 300% 300%;
+            }
+
+            .btn:hover {
+                color: #ffffff;
+                box-shadow: 0 0 18px rgba(130, 120, 255, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+            }
+
+            .reg-date:hover .date-label {
+                color: #ffffff;
+                text-shadow: 0 0 8px rgba(150, 170, 255, 0.9), 0 0 16px rgba(106, 76, 255, 0.7);
+            }
+
+            .reg-date:hover .date-value {
+                color: #ffffff;
+                text-shadow: 0 0 8px rgba(133, 255, 234, 0.95), 0 0 18px rgba(106, 76, 255, 0.85);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .window, .factions-sidebar, .history-item, .sidebar-window,
+            .reg-date, .server-badge, .btn { animation: none; }
+        }
     </style>
 </head>
 <body>
@@ -703,8 +899,8 @@
     <nav class="factions-sidebar">
         <div class="sidebar-title">Фракции</div>
         <div class="sidebar-windows">
-            <a href="#private-orgs" class="sidebar-window private-win">💼 Частные организации</a>
-            <a href="#state-orgs" class="sidebar-window state-win">🏛️ Гос. учреждения</a>
+            <a href="#private-orgs" class="sidebar-window private-win"><span class="icon">💼</span> Частные организации</a>
+            <a href="#state-orgs" class="sidebar-window state-win"><span class="icon">🏛️</span> Гос. учреждения</a>
         </div>
     </nav>
 
@@ -722,13 +918,13 @@
         <section class="window info-window">
             <div class="top-row">
                 <div class="info-header">
-                    <div class="reg-date">📅 Дата регистрации: <span>06.01.2024</span></div>
+                    <div class="reg-date"><span class="icon">📅</span><span class="date-label">Дата регистрации:</span> <span class="date-value">06.01.2024</span></div>
                     <div class="servers-row">
                         <a href="https://vk.ru/province_rp5" target="_blank" rel="noopener" class="server-badge">
-                            🎮 Сервер #5 <span class="vk-tag">VK</span>
+                            <span class="icon">🎮</span> Сервер #5 <span class="vk-tag">VK</span>
                         </a>
                         <a href="https://vk.com/provinceseven" target="_blank" rel="noopener" class="server-badge">
-                            🎮 Сервер #7 <span class="vk-tag">VK</span>
+                            <span class="icon">🎮</span> Сервер #7 <span class="vk-tag">VK</span>
                         </a>
                     </div>
                 </div>
@@ -743,7 +939,7 @@
 
         <!-- Окно 3: частные организации -->
         <section id="private-orgs" class="window faction-window private-window">
-            <div class="section-title">💼 ИСТОРИЯ ЧАСТНЫХ ОРГАНИЗАЦИЙ</div>
+            <div class="section-title"><span class="icon">💼</span> ИСТОРИЯ ЧАСТНЫХ ОРГАНИЗАЦИЙ</div>
 
             <div class="history-item ppat">
                 <div class="history-header">
@@ -805,7 +1001,7 @@
 
         <!-- Окно 4: государственные структуры -->
         <section id="state-orgs" class="window faction-window state-window">
-            <div class="section-title">🏛️ ИСТОРИЯ ГОС. СТРУКТУР</div>
+            <div class="section-title"><span class="icon">🏛️</span> ИСТОРИЯ ГОС. СТРУКТУР</div>
 
             <div class="history-item cgb">
                 <div class="history-header">ЦГБ г. Приволжск</div>
@@ -840,7 +1036,7 @@
     <script>
         (function () {
             const glowCards = document.querySelectorAll('.history-item, .sidebar-window');
-            const links = document.querySelectorAll('.server-badge, .btn, .org-link');
+            const links = document.querySelectorAll('.server-badge, .btn, .org-link, .reg-date');
             const releaseDelay = 2000; // Время подсветки на мобильных (мс)
             let cardTimer = null;
             let linkTimer = null;
